@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Jasper voice bridge",
+        "description": "Point Jasper at a local OpenAI-compatible inference endpoint. The API key is stored only in Home Assistant and never leaves this host.",
+        "data": {
+          "endpoint": "Endpoint URL",
+          "model": "Model",
+          "api_key": "API key",
+          "temperature": "Temperature",
+          "max_tokens": "Max tokens",
+          "history_turns": "History turns",
+          "timeout": "Timeout (seconds)",
+          "system_prompt": "System prompt",
+          "mate_enabled": "Enable mate tools",
+          "mate_url": "mate MCP URL (wake-proxy base)",
+          "mate_token": "mate MCP bearer token",
+          "solidcraft_enabled": "Enable SolidCraft CAD tools",
+          "solidcraft_url": "SolidCraft MCP URL (wake-proxy base)",
+          "solidcraft_token": "SolidCraft MCP bearer token"
+        },
+        "data_description": {
+          "mate_enabled": "Give Jasper mate's tools (email, calendar, reminders, documents, the PC) over MCP. Leave off until the wake-proxy allows this host and you have a scoped key.",
+          "mate_url": "Base URL of aihub's wake-proxy in front of mate, e.g. http://mate.lan:8761. The /mcp path is added automatically.",
+          "mate_token": "A scoped bearer key for mate's MCP server (only the read-only / low-risk categories you list).",
+          "solidcraft_enabled": "Give Jasper SolidCraft's CAD tools (build 3D models on the user's PC) over MCP. Leave off until solidcraft-mcp.service runs on the desktop and the wake-proxy allows this host.",
+          "solidcraft_url": "Base URL of aihub's wake-proxy in front of SolidCraft, e.g. http://solidcraft.lan:8763. The /mcp path is added automatically.",
+          "solidcraft_token": "The bearer token from the desktop's ~/.config/solidcraft/mcp-token."
+        }
+      },
+      "init": {
+        "title": "Edit Jasper settings",
+        "description": "Every field is pre-filled from the current configuration; change only what you need. Saving reloads the agent automatically.",
+        "data": {
+          "endpoint": "Endpoint URL",
+          "model": "Model",
+          "api_key": "API key",
+          "temperature": "Temperature",
+          "max_tokens": "Max tokens",
+          "history_turns": "History turns",
+          "timeout": "Timeout (seconds)",
+          "system_prompt": "System prompt",
+          "mate_enabled": "Enable mate tools",
+          "mate_url": "mate MCP URL (wake-proxy base)",
+          "mate_token": "mate MCP bearer token",
+          "solidcraft_enabled": "Enable SolidCraft CAD tools",
+          "solidcraft_url": "SolidCraft MCP URL (wake-proxy base)",
+          "solidcraft_token": "SolidCraft MCP bearer token"
+        },
+        "data_description": {
+          "mate_enabled": "Give Jasper mate's tools (email, calendar, reminders, documents, the PC) over MCP. Leave off until the wake-proxy allows this host and you have a scoped key.",
+          "mate_url": "Base URL of aihub's wake-proxy in front of mate, e.g. http://mate.lan:8761. The /mcp path is added automatically.",
+          "mate_token": "A scoped bearer key for mate's MCP server (only the read-only / low-risk categories you list).",
+          "solidcraft_enabled": "Give Jasper SolidCraft's CAD tools (build 3D models on the user's PC) over MCP. Leave off until solidcraft-mcp.service runs on the desktop and the wake-proxy allows this host.",
+          "solidcraft_url": "Base URL of aihub's wake-proxy in front of SolidCraft, e.g. http://solidcraft.lan:8763. The /mcp path is added automatically.",
+          "solidcraft_token": "The bearer token from the desktop's ~/.config/solidcraft/mcp-token."
+        }
+      }
+    },
+    "error": {
+      "auth": "The endpoint rejected the API key.",
+      "cannot_connect": "Could not reach the endpoint. Check the URL and that the model server is running."
+    },
+    "abort": {
+      "single_config_entry": "Jasper is already configured."
+    }
+  },
+  "services": {
+    "build_brief": {
+      "name": "Build morning brief",
+      "description": "Gather calendar, lab, weather, news and tickets and store today's brief."
+    },
+    "speak_brief": {
+      "name": "Speak morning brief",
+      "description": "Announce the stored brief on a satellite (rebuilds if it is not from today).",
+      "fields": {
+        "entity_id": {
+          "name": "Satellite",
+          "description": "Assist satellite to speak on."
+        },
+        "rebuild_if_stale": {
+          "name": "Rebuild if stale",
+          "description": "Build a fresh brief first when the stored one is not from today."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+build_brief:
+speak_brief:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: assist_satellite
+          multiple: true
+    rebuild_if_stale:
+      default: true
+      selector:
+        boolean:
