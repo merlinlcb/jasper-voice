@@ -279,7 +279,7 @@ class MorningBrief:
             "messages": [{"role": "system", "content": _LLM_SYSTEM},
                          {"role": "user", "content": user}],
             "temperature": 0.3,
-            "max_tokens": 500,
+            "max_tokens": cfg.get("llm_max_tokens", 2000),  # reasoning models think first
             "response_format": {"type": "json_object"},
         }
         # On-demand CPU model: ~30 s cold start plus ~1 min of prompt reading.
